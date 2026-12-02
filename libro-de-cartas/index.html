@@ -43,16 +43,36 @@ button{cursor:pointer;-webkit-appearance:none;appearance:none}
   .conf{animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
   .heart{animation:beat 1.4s ease-in-out infinite}
   .env{animation:bob 2.6s ease-in-out infinite}
-  .cta{animation:pulse 1.5s ease-in-out infinite}
+  .cta{animation:pulse 1.6s ease-in-out infinite}
+  .cta.rise{animation:rise .68s cubic-bezier(.2,1,.32,1) .28s both,pulse 1.6s ease-in-out .95s infinite}
   .card{animation:enter .7s cubic-bezier(.2,1.15,.4,1) both}
+  .rise{animation:rise .68s cubic-bezier(.2,1,.32,1) both}
+  .arrive{animation:arrive .55s cubic-bezier(.2,1.05,.32,1) both}
+  .minidots i{animation:pop .42s cubic-bezier(.2,1.35,.4,1) both}
+  .burst i{animation:burst 1.15s ease-out both}
   .shot:not(.ready){animation:shimmer 1.2s linear infinite}
+  .shot:not(.ready) img{opacity:0}
+  .shot.ready img{transition:opacity .45s ease}
+  .screen{transition:opacity .4s ease,transform .5s cubic-bezier(.22,.85,.28,1),visibility 0s linear .4s;transform:translateY(20px) scale(.984)}
+  .screen.on{transform:none;transition:opacity .4s ease,transform .5s cubic-bezier(.22,.85,.28,1),visibility 0s}
+  body.rev .screen{transform:translateY(-16px) scale(.984)}
+  body.rev .screen.on{transform:none}
+  .bar>span{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .btn{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn:not(.cta):hover{transform:translateY(-2px);filter:brightness(1.04)}
 }
 @keyframes float-up{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-70vh) translateX(16px)}100%{transform:translateY(-130vh) translateX(-10px)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
 @keyframes beat{50%{transform:scale(1.16)}}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-1deg)}}
-@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes pulse{50%{filter:brightness(1.08);transform:translateY(-2px)}}
 @keyframes enter{from{opacity:0;transform:translateY(36px) scale(.94) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes arrive{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}28%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.05)}}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 body.paused *{animation-play-state:paused !important}
 .screen{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;gap:4px;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));text-align:center;overflow-x:hidden;overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
@@ -60,8 +80,15 @@ body.paused *{animation-play-state:paused !important}
 h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7vw,68px);line-height:1.35;color:var(--plum)}
 .sub{margin:0 0 8px;font-family:Pacifico,cursive;font-weight:400;color:var(--rose);font-size:clamp(22px,4vw,34px)}
 .lead{margin:14px auto 0;max-width:34rem;font-size:clamp(17px,2.4vw,22px);line-height:1.45}
-.book{position:relative;width:min(100%,560px);background:linear-gradient(90deg,#f3c2d6 0 18px,transparent 18px),linear-gradient(180deg,#fffefb,#fff4f8);border:3px solid #fff;border-radius:16px 28px 28px 16px;box-shadow:0 22px 50px #5a3e7838;padding:clamp(26px,5vw,48px) clamp(20px,4vw,42px) clamp(22px,4vw,36px) clamp(34px,6vw,58px)}
+.book{position:relative;width:min(100%,560px);background:linear-gradient(90deg,#f3c2d6 0 18px,transparent 18px),linear-gradient(180deg,#fffefb,#fff4f8);border:3px solid #fff;border-radius:16px 28px 28px 16px;box-shadow:0 22px 50px #5a3e7838,inset 0 0 0 1px #f6d5e4;padding:clamp(26px,5vw,48px) clamp(20px,4vw,42px) clamp(22px,4vw,36px) clamp(34px,6vw,58px)}
+.burst{position:absolute;left:50%;top:42%;width:0;height:0;pointer-events:none;z-index:1}
+.burst i{position:absolute;left:0;top:0;font-style:normal;font-size:22px;color:#e56b97;opacity:0}
+.burst i:nth-child(2){color:#b9a6d6}
+.burst i:nth-child(3){color:#e7b34a;animation-delay:.08s}
+.burst i:nth-child(4){color:#7ec8e3;animation-delay:.12s}
+.burst i:nth-child(5){animation-delay:.04s}
 .heart{margin:10px 0 16px;font-size:clamp(42px,8vw,72px);line-height:1;color:#f58fb1}
+.arrive{width:100%;display:flex;justify-content:center}
 .hint{margin:14px 0 0;font-size:15px}
 .minidots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 16px}
 .minidots i{width:10px;height:10px;border-radius:50%;display:block}
@@ -70,24 +97,25 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
 .btn.soft{background:#efe7fb;color:var(--plum);box-shadow:0 5px 0 #d3c6ee}
 .count{margin:0;font-weight:800;font-size:clamp(16px,2.2vw,20px)}
 .bar{width:min(100%,420px);height:8px;margin:10px auto 14px;border-radius:999px;background:#5a3e7826;overflow:hidden}
-.bar>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--rose),#b9a6d6)}
+.bar>span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--rose),#b9a6d6)}
 .env{position:relative;width:min(100%,420px,68dvh);aspect-ratio:1.55;margin:6px 0 18px;perspective:900px;cursor:pointer}
 .env .body{position:absolute;inset:0;background:#fff;border:6px solid var(--ec);border-radius:14px;box-shadow:0 16px 36px #5a3e782e}
-.env .paper{position:absolute;left:8%;right:8%;top:8%;bottom:10%;background:linear-gradient(#fffdf8,#fff3e4);border-radius:6px;transition:transform .65s .15s}
+.env .paper{position:absolute;left:8%;right:8%;top:8%;bottom:10%;z-index:1;background:linear-gradient(#fffdf8,#fff3e4);border-radius:6px;box-shadow:0 10px 18px #5a3e7818;transition:transform .64s cubic-bezier(.2,.85,.25,1) .16s}
 .env .paper:before{content:"Para Isabella";position:absolute;left:0;right:0;top:30%;font-family:Pacifico,cursive;color:#e7b3cc;font-size:clamp(16px,3vw,22px)}
 .env .front{position:absolute;inset:0;border-radius:14px;pointer-events:none;background:linear-gradient(to top right,#fff 49.5%,transparent 50%) left bottom/50% 56% no-repeat,linear-gradient(to top left,#fff 49.5%,transparent 50%) right bottom/50% 56% no-repeat}
-.env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:2;background:var(--ec);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .55s;border-radius:14px 14px 0 0}
-.env .seal{position:absolute;left:50%;top:48%;z-index:3;width:64px;height:64px;margin:0;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7a3c2,var(--rose) 58%,#b03e6c);color:#fff;font-size:28px;box-shadow:0 6px 0 #b03e6c55;transition:opacity .25s}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:2;background:var(--ec);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .58s cubic-bezier(.45,.05,.25,1);border-radius:14px 14px 0 0;backface-visibility:hidden}
+.env .flap:after{content:"";position:absolute;left:18%;right:18%;top:0;height:42%;background:linear-gradient(#fff9,#fff0)}
+.env .seal{position:absolute;left:50%;top:48%;z-index:3;width:64px;height:64px;margin:0;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7a3c2,var(--rose) 58%,#b03e6c);color:#fff;font-size:28px;box-shadow:0 6px 0 #b03e6c55,inset 0 0 0 4px #ffffff55;transition:transform .35s ease,opacity .28s ease}
 .env.open{animation:none}
 .env.open .flap{transform:rotateX(188deg)}
-.env.open .paper{transform:translateY(-42%)}
-.env.open .seal{opacity:0}
+.env.open .paper{transform:translateY(-46%) rotate(-1.5deg)}
+.env.open .seal{opacity:0;transform:translate(-50%,-68%) scale(1.35)}
 .small{margin:10px 0 0;font-size:clamp(15px,2vw,18px)}
 .textlink{margin-top:12px;border:0;background:transparent;color:var(--plum);font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 .card{width:fit-content;max-width:100%;background:#fff;padding:10px;border-radius:18px;border:4px solid var(--ec);box-shadow:0 16px 40px #5a3e7840}
 .shot{display:block;border:0;padding:0;background:linear-gradient(90deg,#fff7fb,#f4e9fb,#fff7fb);background-size:200% 100%;border-radius:12px;cursor:zoom-in;width:fit-content;max-width:100%}
 .shot.ready{background:#fff}
-.card img,.card video{display:block;max-width:min(100%,920px);max-height:min(68vh,68dvh,1100px);width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff}
+.card img,.card video{display:block;max-width:min(100%,920px);max-height:min(calc(100dvh - 300px),78dvh,1100px);width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff}
 .card video{width:min(100%,920px);background:#1b1224}
 .stage{position:relative}
 .playbig{position:absolute;left:50%;top:46%;width:78px;height:78px;border:0;border-radius:50%;background:#fff;box-shadow:0 10px 24px #0006;transform:translate(-50%,-50%)}
@@ -189,9 +217,35 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
     return parseInt(match[1], 10) % 4;
   }
 
+  function replay(root) {
+    if (reduceMotion || !root) return;
+    var nodes = root.querySelectorAll(".rise, .arrive, .card, .burst i, .minidots i");
+    var k;
+    for (k = 0; k < nodes.length; k++) nodes[k].style.animation = "none";
+    void root.offsetWidth;
+    for (k = 0; k < nodes.length; k++) nodes[k].style.animation = "";
+  }
+
+  function fillBar(id) {
+    var fill = screens[id].querySelector(".bar > span");
+    if (!fill) return;
+    var target = fill.getAttribute("data-w") || "0%";
+    if (reduceMotion) {
+      fill.style.width = target;
+      return;
+    }
+    fill.style.width = "0%";
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (current === id) fill.style.width = target;
+      });
+    });
+  }
+
   function show(id) {
     window.clearTimeout(openTimer);
     if (zoom.open) zoom.close();
+    document.body.classList.toggle("rev", !!(current && indexOf(id) < indexOf(current)));
     Object.keys(screens).forEach(function (key) {
       var node = screens[key];
       var active = key === id;
@@ -204,10 +258,6 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
     });
     if (/^e\d+$/.test(id)) screens[id].querySelector(".env").classList.remove("open");
     if (/^c\d+$/.test(id)) {
-      var card = screens[id].querySelector(".card");
-      card.style.animation = "none";
-      void card.offsetWidth;
-      card.style.animation = "";
       warm(parseInt(id.slice(1), 10));
       var video = screens[id].querySelector("video");
       if (video) tryPlay(video);
@@ -216,7 +266,10 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
     var tone = toneFor(id);
     if (tone) document.body.classList.add("b" + tone);
     current = id;
+    screens[id].scrollTop = 0;
     live.textContent = screens[id].getAttribute("data-label");
+    replay(screens[id]);
+    fillBar(id);
   }
 
   function go(id, opts) {
@@ -280,7 +333,7 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
     window.clearTimeout(openTimer);
     openTimer = window.setTimeout(function () {
       if (current === "e" + i) go("c" + i);
-    }, reduceMotion ? 0 : 680);
+    }, reduceMotion ? 0 : 820);
   }
 
   function bindMedia(i, node) {
@@ -293,6 +346,9 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
         if (shot) shot.classList.add("ready");
       });
       img.addEventListener("error", function () {
+        img.classList.add("ready");
+        var shot = img.closest(".shot");
+        if (shot) shot.classList.add("ready");
         if (img.getAttribute("src") && err) err.hidden = false;
       });
     }
@@ -337,12 +393,13 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
   var cover = screenOf(
     "cover",
     "Portada. Feliz cumpleaños, Isabella.",
-    '<article class="book"><p class="sub">Feliz cumpleaños, Isabella</p><h1>De todos los<br>que te queremos</h1><div class="minidots" aria-hidden="true"></div><div class="heart" aria-hidden="true">♥</div><button type="button" class="btn cta" data-go="e0">Abrir el libro de cartas</button><p class="hint">' + N + " sobres te esperan</p></article>"
+    '<article class="book"><p class="sub rise">Feliz cumpleaños, Isabella</p><h1 class="rise" style="animation-delay:.08s">De todos los<br>que te queremos</h1><div class="minidots" aria-hidden="true"></div><div class="rise" style="animation-delay:.22s"><div class="heart" aria-hidden="true">♥</div></div><button type="button" class="btn cta rise" data-go="e0">Abrir el libro de cartas</button><p class="hint rise" style="animation-delay:.42s">' + N + " sobres te esperan</p></article>"
   );
   var dots = cover.querySelector(".minidots");
   for (var d = 0; d < N; d++) {
     var dot = document.createElement("i");
     dot.style.background = COLORS[d % COLORS.length];
+    dot.style.animationDelay = (0.18 + d * 0.035) + "s";
     dots.appendChild(dot);
   }
 
@@ -359,7 +416,7 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
       screenOf(
         "e" + i,
         envLabel,
-        '<p class="count">' + name + " · " + (i + 1) + " de " + N + '</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + i + '" aria-label="Avance del libro"><span style="width:' + (i / N * 100) + '%"></span></div><div class="env" style="--ec:' + color + '" aria-hidden="true"><div class="body"></div><div class="paper"></div><div class="front"></div><div class="flap"></div><div class="seal">♥</div></div><button type="button" class="btn cta" data-open="' + i + '">¡Pica aquí!</button><p class="small">' + (video ? "Ábrelo para verlo" : "Ábrela para leerla") + "</p>" + back
+        '<p class="count">' + name + " · " + (i + 1) + " de " + N + '</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + i + '" aria-label="Avance del libro"><span data-w="' + (i / N * 100) + '%"></span></div><div class="arrive"><div class="env" style="--ec:' + color + '" aria-hidden="true"><div class="body"></div><div class="paper"></div><div class="front"></div><div class="flap"></div><div class="seal">♥</div></div></div><button type="button" class="btn cta" data-open="' + i + '">¡Pica aquí!</button><p class="small">' + (video ? "Ábrelo para verlo" : "Ábrela para leerla") + "</p>" + back
       );
       var media = video
         ? '<div class="stage"><video poster="' + ITEMS[i].poster + '" playsinline preload="none" controls aria-label="' + cardLabel + '"></video><button type="button" class="playbig" aria-label="Reproducir video"></button></div>'
@@ -369,7 +426,7 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
       var card = screenOf(
         "c" + i,
         cardLabel,
-        '<p class="count">' + cardLabel + '</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + (i + 1) + '" aria-label="Avance del libro"><span style="width:' + ((i + 1) / N * 100) + '%"></span></div><div class="card" style="--ec:' + COLORS[(i + 1) % COLORS.length] + '">' + media + '<p class="err" hidden>No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.</p></div><div class="nav"><button type="button" class="btn soft" data-go="e' + i + '">‹ Volver al sobre</button><button type="button" class="btn" data-go="' + nextId + '">' + nextText + "</button></div>"
+        '<p class="count">' + cardLabel + '</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + (i + 1) + '" aria-label="Avance del libro"><span data-w="' + ((i + 1) / N * 100) + '%"></span></div><div class="card" style="--ec:' + COLORS[(i + 1) % COLORS.length] + '">' + media + '<p class="err" hidden>No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.</p></div><div class="nav"><button type="button" class="btn soft" data-go="e' + i + '">‹ Volver al sobre</button><button type="button" class="btn" data-go="' + nextId + '">' + nextText + "</button></div>"
       );
       bindMedia(i, card);
     })(i);
@@ -378,7 +435,7 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
   screenOf(
     "final",
     "Cierre. Te queremos mucho, Isabella.",
-    '<article class="book"><h1>¡Te queremos mucho,<br>Isabella!</h1><p class="lead">Que este año esté lleno de alegría, salud, amor y muchos sueños por cumplir.</p><div class="heart" aria-hidden="true">♥</div><div class="nav"><button type="button" class="btn cta" data-go="cover">Volver al inicio</button><button type="button" class="btn soft" id="share" hidden>Compartir</button></div></article>'
+    '<article class="book"><div class="burst" aria-hidden="true"><i style="--x:-78px;--y:-34px">♥</i><i style="--x:74px;--y:-26px">♥</i><i style="--x:-34px;--y:-90px">✦</i><i style="--x:42px;--y:-96px">★</i><i style="--x:2px;--y:-56px">♥</i></div><h1 class="rise">¡Te queremos mucho,<br>Isabella!</h1><p class="lead rise" style="animation-delay:.08s">Que este año esté lleno de alegría, salud, amor y muchos sueños por cumplir.</p><div class="rise" style="animation-delay:.16s"><div class="heart" aria-hidden="true">♥</div></div><div class="nav rise" style="animation-delay:.24s"><button type="button" class="btn cta" data-go="cover">Volver al inicio</button><button type="button" class="btn soft" id="share" hidden>Compartir</button></div></article>'
   );
 
   var share = document.getElementById("share");
@@ -543,10 +600,9 @@ h1{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,7v
     go(id, { mode: "hash" });
   });
 
-  var start = (location.hash || "#cover").slice(1);
-  if (!screens[start]) start = "cover";
-  history.replaceState({ id: start }, "", "#" + start);
-  go(start, { mode: "hash" });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  history.replaceState({ id: "cover" }, "", "#cover");
+  go("cover", { mode: "hash" });
 })();
 </script>
 </body>
